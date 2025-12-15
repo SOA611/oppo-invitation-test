@@ -1,0 +1,183 @@
+/* 全局設定 */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Roboto', sans-serif;
+    background-color: #f4f6f8;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    color: #333;
+}
+
+/* 卡片主容器 */
+.container {
+    background: white;
+    max-width: 1000px;
+    width: 90%;
+    margin: 40px auto;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.08);
+    border-radius: 20px;
+    overflow: hidden;
+    display: flex;
+    flex-wrap: wrap; /* 讓手機版可以自動換行 */
+}
+
+/* 左側圖片區 */
+.card-visual {
+    flex: 1 1 400px;
+    background-color: #CDE6D8; /* 取自圖片的淺綠色 */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.hero-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    /* 這裡稍微放大圖片，讓它充滿左側 */
+    transition: transform 0.8s ease;
+}
+
+.card-visual:hover .hero-image {
+    transform: scale(1.03); /* 滑鼠移過去時只有極其細微的放大，保持優雅 */
+}
+
+/* 右側內容區 */
+.card-content {
+    flex: 1 1 400px;
+    padding: 50px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+/* 字體樣式 */
+h1.brand-title {
+    font-size: 2.5rem;
+    color: #5885F3; /* 取自圖片的藍色 */
+    margin-bottom: 20px;
+    line-height: 1.2;
+}
+
+.highlight {
+    color: #5885F3;
+    font-weight: 700;
+}
+
+.greeting {
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.intro-text {
+    line-height: 1.6;
+    color: #555;
+    margin-bottom: 30px;
+}
+
+.divider {
+    border: 0;
+    height: 1px;
+    background: #e0e0e0;
+    margin: 20px 0;
+    width: 100%;
+}
+
+/* 活動細節 */
+.details-section h2 {
+    font-size: 1.2rem;
+    color: #88C6A3; /* 標題綠色 */
+    letter-spacing: 1px;
+    margin-bottom: 20px;
+}
+
+.info-grid {
+    display: grid;
+    gap: 15px;
+}
+
+.info-item {
+    display: flex;
+    flex-direction: column;
+}
+
+.info-item .label {
+    font-size: 0.9rem;
+    color: #888;
+    font-weight: 700;
+}
+
+.info-item .value {
+    font-size: 1.1rem;
+    font-weight: 500;
+}
+
+.highlight-blue {
+    color: #5885F3;
+    font-weight: 700;
+}
+
+/* 頁尾與按鈕 */
+.footer-section {
+    margin-top: 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.cta-button {
+    background-color: #5885F3;
+    color: white;
+    padding: 12px 25px;
+    text-decoration: none;
+    border-radius: 30px;
+    font-weight: bold;
+    transition: background-color 0.3s;
+}
+
+.cta-button:hover {
+    background-color: #4068c9;
+}
+
+/* =========================================
+   不干擾閱讀的動態設計 (Animation)
+   策略：元素初始透明並稍往下移，載入時緩緩上浮
+   ========================================= */
+.fade-in-up {
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeInUp 0.8s ease-out forwards;
+}
+
+@keyframes fadeInUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* 設定延遲，讓畫面有層次感，而不是一次全部跑出來 */
+.delay-1 { animation-delay: 0.1s; } /* 圖片先出 */
+.delay-2 { animation-delay: 0.3s; } /* 標題 */
+.delay-3 { animation-delay: 0.4s; } /* 分隔線 */
+.delay-4 { animation-delay: 0.5s; } /* 細節 */
+.delay-5 { animation-delay: 0.6s; } /* 按鈕 */
+
+/* 手機版適配 */
+@media (max-width: 768px) {
+    .card-content {
+        padding: 30px;
+    }
+    .brand-title {
+        font-size: 2rem;
+    }
+    .footer-section {
+        flex-direction: column-reverse;
+        align-items: flex-start;
+        gap: 20px;
+    }
+}
